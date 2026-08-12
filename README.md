@@ -40,7 +40,7 @@ Download the latest release, extract it, and use the installer for your platform
 - **Windows:** double-click `install.cmd`, or run `python install.py`.
 - **macOS/Linux:** run `./install.sh`, or `python3 install.py`.
 
-The installer performs a dependency check, installs both plugin halves, enables the backend, verifies Hermes' plugin inventory, and preserves any previous version in a timestamped backup.
+The installer verifies the release manifest, checks dependencies, stages both plugin halves, replaces them transactionally, enables the backend, verifies Hermes' plugin inventory, and preserves any previous version in a timestamped backup. It refuses linked plugin directories and accidental downgrades.
 
 Restart Hermes Desktop once. The **Codex N%** item then appears in the lower status bar. Hover or click it to open the card; move away to close it.
 
@@ -48,7 +48,7 @@ Restart Hermes Desktop once. The **Codex N%** item then appears in the lower sta
 
 ## Updates
 
-Download the newer release and run the same installer again. Installation is idempotent: it backs up the current files before replacement.
+Download the newer release and run the same installer again. A matching installation is a verified no-op; an update or repair creates a backup before replacement. Accidental downgrades are blocked unless `--allow-downgrade` is deliberately supplied.
 
 ## Uninstall
 
@@ -86,6 +86,8 @@ See [PRIVACY.md](PRIVACY.md) for the exact boundary.
 - Attachments, screenshots, videos, or local logs
 
 The plugin makes no analytics or telemetry request of its own. Data stays between the local Codex process, the authenticated local Hermes backend, and the Hermes Desktop renderer.
+
+The installer launches the resolved Hermes and Codex executables with a reduced environment allowlist so unrelated environment secrets are not forwarded. During normal runtime, the official Codex process uses its existing local authentication context; the meter never reads or stores those credentials.
 
 ## Permissions and trust
 
@@ -134,6 +136,8 @@ No frontend build is required. `plugin.js` is plain ESM and may import only `@he
 node --input-type=module --check < plugin.js
 python -m unittest discover -s tests -v
 python scripts/privacy_audit.py
+python scripts/release_manifest.py --check
+python scripts/build_release.py
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [PRODUCT_SPEC.md](PRODUCT_SPEC.md) before changing the data boundary.

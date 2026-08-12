@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules", "dist"}
 BLOCKED_SUFFIXES = {
     ".sqlite", ".sqlite3", ".db", ".log", ".bak", ".tmp", ".zip",
     ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".avi",

@@ -9,7 +9,11 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +23,14 @@ jobs:
         with:
           node-version: "22"
       - name: JavaScript syntax
-        run: node --input-type=module --check < plugin.js
+        run: python scripts/check_js.py
       - name: Python tests
         run: python -m unittest discover -s tests -v
       - name: Privacy audit
         run: python scripts/privacy_audit.py
+      - name: Release manifest
+        run: python scripts/release_manifest.py --check
+      - name: Build release archive
+        run: python scripts/build_release.py
       - name: Python syntax
         run: python -m compileall -q install.py uninstall.py backend tests scripts
