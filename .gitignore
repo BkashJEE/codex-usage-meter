@@ -1,0 +1,46 @@
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+auth.json
+*.pem
+*.key
+
+# Private local state and generated evidence
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.bak
+*.tmp
+install-manifest.json
+video-analysis/
+proof/
+attachments/
+
+# Private or generated media
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mov
+*.avi
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build/release output
+dist/
+build/
+*.zip

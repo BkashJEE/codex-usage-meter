@@ -1,0 +1,8 @@
+{
+  "name": "codex-usage-meter",
+  "label": "Codex Usage Meter",
+  "description": "Codex limits and privacy-safe local source attribution for the Hermes Desktop status bar.",
+  "icon": "Gauge",
+  "version": "0.2.1",
+  "api": "plugin_api.py"
+}

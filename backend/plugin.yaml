@@ -1,0 +1,8 @@
+name: codex-usage-meter
+version: 0.2.1
+description: Codex limits plus privacy-safe local source attribution for Hermes Desktop.
+author: BkashJEE
+license: MIT
+kind: standalone
+provides_tools: []
+provides_hooks: []
