@@ -28,11 +28,14 @@ def main() -> int:
         for relative in sorted(paths, key=lambda item: item.as_posix()):
             source = ROOT / relative
             info = zipfile.ZipInfo(prefix + relative.as_posix(), FIXED_TIME)
+            info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16
+            mode = 0o100755 if relative.as_posix() == "install.sh" else 0o100644
+            info.external_attr = mode << 16
             bundle.writestr(info, source.read_bytes())
     checksums = DIST / "SHA256SUMS.txt"
-    checksums.write_text(f"{digest(archive)}  {archive.name}\n", encoding="utf-8")
+    with checksums.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(f"{digest(archive)}  {archive.name}\n")
     print(archive)
     print(checksums)
     return 0

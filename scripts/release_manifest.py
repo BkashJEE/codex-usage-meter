@@ -72,7 +72,8 @@ def main() -> int:
     args = parser.parse_args()
     expected = serialized()
     if args.write:
-        OUTPUT.write_text(expected, encoding="utf-8")
+        with OUTPUT.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(expected)
         print(f"WROTE {OUTPUT.name}")
         return 0
     if args.check:

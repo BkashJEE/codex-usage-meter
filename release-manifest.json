@@ -100,9 +100,9 @@
       "sha256": "d227ae5fceb88ccdaa35bf433cee6d6edde7738ab1af55b0f0d0dce0ad4ff725"
     },
     {
-      "bytes": 1459,
+      "bytes": 1621,
       "path": "scripts/build_release.py",
-      "sha256": "284e9d22d78bfa026d766c5caf20d098129d2f575aa0c59d7dc2c96680da9061"
+      "sha256": "4906c173f0e16117e466662751630d44b59d03fed0975fc99b68688a6bd4e33a"
     },
     {
       "bytes": 405,
@@ -115,9 +115,9 @@
       "sha256": "82561cb38cc13d7ced26d2095b2a651ec2be849e04aa4d75f9cf492f8034c046"
     },
     {
-      "bytes": 2806,
+      "bytes": 2860,
       "path": "scripts/release_manifest.py",
-      "sha256": "36dcc9e1deea1e9385adeccc04e1f9e2a6907babd34339614c0a3f0742411c72"
+      "sha256": "52e171e916ce5a1ffae7b1d3808d7be2264e84f1a399aae3d8a2a130f8fa1561"
     },
     {
       "bytes": 7057,
