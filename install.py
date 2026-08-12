@@ -175,12 +175,21 @@ def _same_path(left: Path, right: Path) -> bool:
     return os.path.normcase(os.path.abspath(left)) == os.path.normcase(os.path.abspath(right))
 
 
+def _reject_linked_container(path: Path, label: str) -> None:
+    if path.exists() and (path.is_symlink() or not _same_path(path.resolve(), path)):
+        raise RuntimeError(f"Refusing to use a linked {label} directory")
+
+
 def _validate_home(home: Path) -> tuple[Path, Path, Path]:
     home = home.expanduser().resolve()
     if _same_path(home, Path(home.anchor)) or len(home.parts) < 2:
         raise RuntimeError("Refusing to use a filesystem root as HERMES_HOME")
     if home.exists() and not home.is_dir():
         raise RuntimeError("Selected HERMES_HOME is not a directory")
+    _reject_linked_container(home / "desktop-plugins", "desktop-plugins")
+    _reject_linked_container(home / "plugins", "plugins")
+    _reject_linked_container(home / "backups", "backups")
+    _reject_linked_container(home / ".codex-usage-meter-staging", "staging")
     desktop = home / "desktop-plugins" / PLUGIN_ID
     backend = home / "plugins" / PLUGIN_ID
     for target in (desktop, backend):
@@ -297,8 +306,7 @@ def install(
     stage = home / ".codex-usage-meter-staging" / uuid.uuid4().hex
     stage_desktop = stage / "desktop"
     stage_backend = stage / "backend"
-    if stage.parent.is_symlink():
-        raise RuntimeError("Refusing to use a linked staging directory")
+    _reject_linked_container(stage.parent, "staging")
     stage_desktop.mkdir(parents=True, exist_ok=False)
     committed = False
     existing = [path for path in (desktop, backend) if path.exists()]

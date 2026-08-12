@@ -130,6 +130,30 @@ class InstallLifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "linked plugin directory"):
                 uninstaller.uninstall(home, copy_only=True)
 
+    @unittest.skipUnless(os.name == "nt", "Windows junction coverage")
+    def test_junction_plugin_containers_are_rejected(self):
+        for container in ("desktop-plugins", "plugins", "backups", ".codex-usage-meter-staging"):
+            with self.subTest(container=container), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                home = root / "hermes"
+                outside = root / "outside"
+                home.mkdir()
+                outside.mkdir()
+                linked = home / container
+                result = subprocess.run(
+                    ["cmd", "/c", "mklink", "/J", str(linked), str(outside)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if result.returncode != 0:
+                    self.skipTest(f"junction creation is unavailable: {result.stderr or result.stdout}")
+                with self.assertRaisesRegex(RuntimeError, "linked"):
+                    installer.install(home, copy_only=True)
+                if container in {"desktop-plugins", "plugins", "backups"}:
+                    with self.assertRaisesRegex(RuntimeError, "linked"):
+                        uninstaller.uninstall(home, copy_only=True)
+
     def test_subprocess_environment_excludes_unrelated_secrets(self):
         with patch.dict(os.environ, {"PRIVATE_TEST_SECRET": "must-not-pass", "PATH": os.environ.get("PATH", "")}, clear=False):
             self.assertNotIn("PRIVATE_TEST_SECRET", installer._subprocess_env(Path("synthetic-home")))

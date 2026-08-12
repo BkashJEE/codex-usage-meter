@@ -85,9 +85,9 @@
       "sha256": "1e0effa7c3f519c38b893e434978f8a7c42f9cf979b6fd267d17f24e91dab3b3"
     },
     {
-      "bytes": 14612,
+      "bytes": 15050,
       "path": "install.py",
-      "sha256": "1e68e8a61d41411a277abf408af38e417c5395d2050e44abd7f249bc45ccabf3"
+      "sha256": "b6ac078b88fc853c2edd78aa020b61f5f0552d3be1e23bbcdbd28f9b82dd596f"
     },
     {
       "bytes": 143,
@@ -125,9 +125,9 @@
       "sha256": "fead4161a425efdfd70ca7ac88f4ae67bf3c3e06aedb3cc727c3915fc9fc912e"
     },
     {
-      "bytes": 7970,
+      "bytes": 9255,
       "path": "tests/test_install.py",
-      "sha256": "8d9a4ed502000a69b5721ce28bb5ecb5a4cc9f1576a7973f5c1cd40e3561e35e"
+      "sha256": "b070236397f169168ab5f1bb055c16f22d005e1cd74b82a2c9b93c941e5e544d"
     },
     {
       "bytes": 610,
@@ -135,9 +135,9 @@
       "sha256": "becfc92bb849c123ca9d97d9444e88dfc549dbd0a6f483d22c801d85bd529ccd"
     },
     {
-      "bytes": 6395,
+      "bytes": 6809,
       "path": "uninstall.py",
-      "sha256": "a10b442a49a5c00a880499c3e7d7646be8cbe166f0d18b709216fa5e114ebbbe"
+      "sha256": "4bf7c2e41d62f8c34341722cac59a8b91326eb4fe62d5b88e2c1032c64c10a1a"
     }
   ],
   "plugin": "codex-usage-meter",
